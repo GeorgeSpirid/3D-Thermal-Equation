@@ -1,0 +1,454 @@
+%credits K. Κουνής, I. Στεφανίδου 
+%refactoring : K.Draziotis (drazioti@gmail.com
+%Licence CC_BY_SA
+
+\documentclass[12pt]{article}
+\usepackage{helvet} 
+\usepackage{amsmath}
+\usepackage{titlesec}
+\usepackage{lipsum}
+\usepackage{textcomp}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{xcolor}
+\graphicspath{{images/}}
+
+\usepackage{listings}
+\usepackage{xcolor}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+\lstset{style=mystyle}
+
+\lstset{
+    basicstyle=\ttfamily,
+    breaklines=true,
+    inputencoding=utf8,
+    extendedchars=true,
+    language=bash,
+    showstringspaces=false,
+    keywordstyle=\color{blue},
+    commentstyle=\color{gray},
+    stringstyle=\color{red},
+}
+
+\titleformat{\section}[display]
+          {\clearpage\vspace*{50pt}%
+          \normalfont\huge\bfseries}%
+          {{\Kappa}E{\Phi}A{\Lambda}AIO \thesection}%
+          {20pt}%
+          {\Huge}%
+          [\vspace{40pt}]
+
+\usepackage[algosection,commentsnumbered,ruled,vlined]{algorithm2e}
+\NoCaptionOfAlgo
+\usepackage{chemarrow}
+\newcommand\aug{\fboxsep=-\fboxrule\!\!\!\fbox{\strut}\!\!\!}
+\usepackage{graphicx}
+\usepackage{gfsdidot}
+\usepackage[LGR,T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english,greek]{babel} % και για τις δυο γλώσσες
+\usepackage{alphabeta}
+\usepackage[hidelinks]{hyperref}
+\usepackage{hyperref}
+\usepackage{makeidx}
+\usepackage{enumerate}
+\usepackage{enumitem}
+\usepackage{systeme}
+\usepackage{algorithmic}
+\usepackage{comment}
+
+% TEXT FORMATTING
+% set spacing between lines (διάστιχο)
+\usepackage{setspace}
+\setstretch{1.5}
+% package to customize chapters, sections and subsections style
+\usepackage{titlesec}
+% chapter title appearance format
+\titleformat{\chapter}[display]
+{\bfseries\huge}{\chaptertitlename\space\thechapter}{16pt}{}
+% https://www.sharelatex.com/learn/Sections_and_chapters
+\titlespacing{\chapter}{0pc}{1.5ex plus .1ex minus .2ex}{5pc}
+% section title appearance format
+\titleformat{\section}
+{\bfseries\large}{\thesection}{14pt}{}
+% subsection title appearance format
+\titleformat{\subsection}
+{\bfseries\normalsize}{\thesubsection}{12pt}{}
+% set margins
+\usepackage{geometry}
+\geometry{left=3cm, right=2cm, top=4cm, bottom=3cm}
+\usepackage{graphicx}
+% put images in images path
+\graphicspath{{images/}}
+\usepackage{setspace}
+
+% Caption customization
+% use this package to set appearance for captions
+\usepackage{caption}
+% caption size for figures 10pt
+\captionsetup[figure]{font=footnotesize,labelfont=footnotesize}
+% caption size for tables 10pt and underlined
+\usepackage[normalem]{ulem} % Package for underlining
+\DeclareCaptionLabelFormat{label_format}{\uline{#1~#2}} % underline label
+\DeclareCaptionTextFormat{text_format}{\uline{#1}} % underline text
+\DeclareCaptionLabelSeparator{separator_format}{\uline{:~}} % underline separator
+\captionsetup[table]{font=normalsize,labelfont=normalsize,labelformat=label_format,textformat=text_format,labelseparator=separator_format}
+
+% use this package to define custom colors
+\usepackage{xcolor}
+
+% create colors
+\colorlet{punct}{red!60!black}
+\definecolor{background}{HTML}{EEEEEE}
+\definecolor{delim}{RGB}{20,105,176}
+\colorlet{numb}{magenta!60!black}
+
+
+\usepackage{amsfonts}
+\usepackage{amscd}
+\usepackage{amssymb}
+\newtheorem{algor}{\bf{Algorithm}}[subsection]
+
+
+\newtheorem{remark}{Remark}[section]
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+%\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{proposition}[theorem]{Proposition}
+%\theoremstyle{remark}
+%\newtheorem{example}[theorem]{Example}
+%\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+% use this package to show actual code listings
+\usepackage{listings}
+
+% change listings name in caption to Απεικόνιση
+\renewcommand{\lstlistingname}{Απεικόνιση}
+
+% change listings name in contents page to Κατάλογος απεικονήσεων
+\renewcommand\lstlistlistingname{Κατάλογος απεικονίσεων}
+
+% set custom colorscheme for listings with language=lang1 to make them stand out more
+% http://tex.stackexchange.com/questions/83085/how-to-improve-listings-display-of-json-files
+\lstdefinelanguage{lang1}{
+    basicstyle=\normalfont\ttfamily,
+%    numbers=left,
+%    numberstyle=\scriptsize,
+%    stepnumber=1,
+%    numbersep=8pt,
+    showstringspaces=false,
+    breaklines=true,
+    frame=lines,
+    backgroundcolor=\color{background},
+    literate=
+     *{0}{{{\color{numb}0}}}{1}
+      {1}{{{\color{numb}1}}}{1}
+      {2}{{{\color{numb}2}}}{1}
+      {3}{{{\color{numb}3}}}{1}
+      {4}{{{\color{numb}4}}}{1}
+      {5}{{{\color{numb}5}}}{1}
+      {6}{{{\color{numb}6}}}{1}
+      {7}{{{\color{numb}7}}}{1}
+      {8}{{{\color{numb}8}}}{1}
+      {9}{{{\color{numb}9}}}{1}
+      {:}{{{\color{punct}{:}}}}{1}
+      {,}{{{\color{punct}{,}}}}{1}
+      {\{}{{{\color{delim}{\{}}}}{1}
+      {\}}{{{\color{delim}{\}}}}}{1}
+      {[}{{{\color{delim}{[}}}}{1}
+      {]}{{{\color{delim}{]}}}}{1},
+}
+
+
+\newcommand{\parti}[2]{\dfrac{\partial #1}{\partial #2}}
+\newcommand{\partii}[2]{\dfrac{\partial^2 #1}{\partial #2^2}}
+\newcommand{\lt}{\latintext}
+
+% create command for blank page
+\usepackage{afterpage}
+\newcommand\blankpage{%
+    \null
+    \thispagestyle{empty}%
+    \addtocounter{page}{-1}%
+    \newpage}
+    
+\definecolor{maroon}{HTML}{AF3235}
+% add clickable hyperlinks
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks,
+    citecolor=black,
+    filecolor=black,
+    linkcolor=black,
+    urlcolor=black
+}
+
+% use fancy header and footer
+\usepackage{fancyhdr}
+\usepackage{blindtext} % to quickly get a full document
+
+% Turn on the style
+\pagestyle{fancy}
+
+% Clear the header and footer
+\fancyhf{}
+
+% Set the right side of the footer to be the page number
+\fancyfoot[R]{\thepage}
+
+% set page number appearance to bottom right
+\fancypagestyle{plain}{%
+    \renewcommand{\headrulewidth}{0pt}
+    \fancyhf{}
+    \fancyfoot[R]{\thepage}%
+}
+
+\newcommand{\HRule}{\rule{\linewidth}{0.5mm}}
+\newcommand{\lt}{\latintext}
+
+\begin{document}
+\begin{titlepage}
+
+{\LARGE Αριστοτέλειο Πανεπιστήμιο Θεσσαλονίκης}
+\begin{center} {\Large Σχολή Θετικών Επιστημών} \end{center}
+\begin{figure}[h]
+\raggedright
+\hspace{90pt}
+\includegraphics[width=0.5\linewidth]{logo.png}
+\end{figure}
+\begin{center}
+
+
+\begin{figure}[h]
+\centering 
+%\includegraphics[width=0.3\linewidth]{authLogo.png}
+\end{figure}
+\begin{center}
+% leave 2 cm from above text
+
+\HRule \\[0.4cm]
+{\huge Τρισδιάστατη εξίσωση διάχυσης θερμότητας}
+
+\HRule \\[0.4cm]
+\end{center}
+
+% put this on the bottom
+\vfill
+\begin{doublespacing}
+
+{\LARGE 
+Σπυριδόπουλος Γεώργιος  {\lt{gspyridop@csd.auth.gr}} ΑΕΜ: 4619\\}
+
+
+\vfill 
+{\Large \today}
+\end{doublespacing}
+\end{center}
+\end{titlepage}
+
+\clearpage
+
+\section{{\color{maroon}Διατύπωση του Προβλήματος}}
+ 
+Καλούμαστε να επιλύσουμε την \textbf{τρισδιάστατη εξίσωση διάχυσης θερμότητας}
+({\lt{3D heat equation}}) \cite{tsitas2024}:
+\begin{equation}
+    \parti{u}{t} = \alpha\!\left(
+        \partii{u}{x} + \partii{u}{y} + \partii{u}{z}
+    \right), \quad (x,y,z)\in\Omega=(0,1)^3,\quad t>0
+    \label{eq:pde}
+\end{equation}
+
+\noindent\textbf{Χωρίο:} Κύβος $x,y,z\in[0,1]$.
+ 
+\noindent\textbf{Αρχική συνθήκη:}
+\begin{equation}
+    u(x,y,z,0) = 100\exp\!\left[
+        -50\bigl((x-0.5)^2+(y-0.5)^2+(z-0.5)^2\bigr)
+    \right]
+    \label{eq:ic}
+\end{equation}
+ 
+\noindent\textbf{Οριακές συνθήκες \lt{Dirichlet}:}
+\begin{equation}
+    u = 0, \quad t\geq 0
+    \label{eq:bc}
+\end{equation}
+δηλαδή $u=0$ και στις έξι πλευρές του κύβου.
+ 
+\paragraph{Φυσική ερμηνεία.}
+Η \lt{Gaussian} αρχική συνθήκη περιγράφει μια συγκεντρωμένη θερμική κατανομή στο κέντρο του κύβου $(0.5,0.5,0.5)$. Οι \lt{Dirichlet} συνοριακές συνθήκες εκφράζουν πως τα τοιχώματα διατηρούν μηδενική θερμοκρασία. Το σύστημα εξελίσσεται προς θερμική ισορροπία $u\equiv 0$ \cite{carslaw1959}.
+ 
+
+
+\section{{\color{maroon}Μέθοδος Χωρισμού Μεταβλητών}}
+ 
+\subsection{Αιτιολόγηση της μεθόδου}
+ 
+Η μέθοδος χωρισμού μεταβλητών, εφαρμόζεται σε γραμμικές ομογενείς ΜΔΕ σε ορθογώνια χωρία.
+Η επιλογή $u = X(x)Y(y)Z(z)T(t)$ υπαγορεύεται από τη δομή του τελεστή
+$L = \alpha(\partial_{xx}+\partial_{yy}+\partial_{zz}) - \partial_t$,
+ο οποίος μπορεί να χωριστεί σε άθροισμα ανεξάρτητων τελεστών.
+ 
+\subsection{Εφαρμογή}
+ 
+Αντικαθιστώντας $u(x,y,z,t)=X(x)Y(y)Z(z)T(t)$ στην~(\ref{eq:pde})
+και διαιρώντας δια $XYZT\neq 0$:
+\begin{equation}
+    \frac{T'}{T} = \alpha\!\left(
+        \frac{X''}{X}+\frac{Y''}{Y}+\frac{Z''}{Z}
+    \right) = -\alpha\lambda^2
+    \label{eq:sep}
+\end{equation}
+Χωρίζουμε και τον χωρικό όρο:
+\begin{equation}
+    \frac{X''}{X}=-\mu^2,\quad
+    \frac{Y''}{Y}=-\nu^2,\quad
+    \frac{Z''}{Z}=-\xi^2,\quad
+    \mu^2+\nu^2+\xi^2=\lambda^2
+\end{equation}
+ 
+\subsection{Πρόβλημα ανά κατεύθυνση}
+ 
+Για την $x$-διεύθυνση, με BC $X(0)=X(1)=0$ \cite{tsitas2024,haberman2012}:
+\begin{equation}
+    X''(x)+\mu^2 X(x)=0, \quad X(0)=0,\quad X(1)=0
+\end{equation}
+Εξετάζουμε τρεις περιπτώσεις \cite{tsitas2024}:
+\begin{itemize}[leftmargin=2cm]
+    \item $\mu^2<0$: λύσεις εκθετικής μορφής, οι BC δίνουν μόνο τετριμμένη λύση — \textbf{απορρίπτεται}
+    \item $\mu^2=0$: $X(x)=Ax$, οι BC δίνουν $A=0$ — \textbf{απορρίπτεται}
+    \item $\mu^2>0$: $X(x)=A\cos(\mu x)+B\sin(\mu x)$,\; από $X(0)=0\Rightarrow A=0$,\; 
+          από $X(1)=0\Rightarrow \sin(\mu)=0$ — \textbf{μόνη έγκυρη περίπτωση}
+\end{itemize}
+Οι \textbf{ιδιοτιμές} και \textbf{ιδιοσυναρτήσεις} είναι:
+\begin{equation}
+    \mu_n = n\pi,\quad X_n(x)=\sin(n\pi x),\quad n=1,2,3,\ldots
+\end{equation}
+Αντίστοιχα για $Y$ και $Z$:
+\begin{equation}
+    Y_m(y)=\sin(m\pi y),\quad Z_p(z)=\sin(p\pi z),\quad m,p=1,2,3,\ldots
+\end{equation}
+ 
+\subsection{Χρονικό μέρος}
+ 
+Η εξίσωση για $T(t)$:
+\begin{equation}
+    T'(t)+\alpha\lambda_{nmp}^2\,T(t)=0,\qquad
+    \lambda_{nmp}^2=\pi^2(n^2+m^2+p^2)
+\end{equation}
+με λύση:
+\begin{equation}
+    T_{nmp}(t)=e^{-\alpha\pi^2(n^2+m^2+p^2)\,t}
+\end{equation}
+Η λύση φθίνει εκθετικά — κάθε ρυθμός $e^{-\alpha\pi^2(n^2+m^2+p^2)t}$
+εξομαλύνει ταχύτερα όσο μεγαλύτερα τα $n,m,p$.
+ 
+%% ═══════════════════════════════════════════════════════════════
+%%  §4  ΑΝΑΛΥΤΙΚΗ ΛΥΣΗ
+%% ═══════════════════════════════════════════════════════════════
+\section{{\color{maroon}Αναλυτική Λύση}}
+ 
+\subsection{Γενική λύση — Αρχή Υπέρθεσης}
+ 
+Η γραμμικότητα της~(\ref{eq:pde}) επιτρέπει εφαρμογή της
+\textbf{Αρχής Υπέρθεσης} \cite{tsitas2024}.
+Το άπειρο άθροισμα χωριζόμενων
+λύσεων αποτελεί επίσης λύση:
+\begin{equation}
+    \boxed{
+    u(x,y,z,t)=\sum_{n=1}^{\infty}\sum_{m=1}^{\infty}\sum_{p=1}^{\infty}
+    B_{nmp}\sin(n\pi x)\sin(m\pi y)\sin(p\pi z)\,
+    e^{-\alpha\pi^2(n^2+m^2+p^2)t}
+    }
+    \label{eq:solution}
+\end{equation}
+ 
+\subsection{Υπολογισμός συντελεστών}
+ 
+Οι ιδιοσυναρτήσεις $\phi_{nmp}=\sin(n\pi x)\sin(m\pi y)\sin(p\pi z)$
+είναι \textbf{ορθογώνιες} στο $L^2(\Omega)$ \cite{haberman2012,hatzikonstantinou2017}:
+\begin{equation}
+    \langle\phi_{nmp},\phi_{n'm'p'}\rangle
+    =\int_0^1\!\!\int_0^1\!\!\int_0^1
+    \phi_{nmp}\,\phi_{n'm'p'}\,dx\,dy\,dz
+    =\frac{1}{8}\,\delta_{nn'}\delta_{mm'}\delta_{pp'}
+\end{equation}
+Εφαρμόζοντας $t=0$ στην~(\ref{eq:solution}) και πολλαπλασιάζοντας με
+$\phi_{nmp}$ και ολοκληρώνοντας:
+\begin{equation}
+    B_{nmp}=8\int_0^1\!\!\int_0^1\!\!\int_0^1
+    u_0(x,y,z)\sin(n\pi x)\sin(m\pi y)\sin(p\pi z)\,dx\,dy\,dz
+    \label{eq:coeffs}
+\end{equation}
+ 
+\subsection{Παραγοντοποίηση για τη Gaussian αρχική συνθήκη}
+ 
+Η αρχική συνθήκη~(\ref{eq:ic}) έχει δομή:
+\begin{equation}
+    u_0(x,y,z)=f(x)\cdot f(y)\cdot f(z),\qquad
+    f(\xi)=100^{1/3}\,e^{-50(\xi-0.5)^2}
+\end{equation}
+Επομένως το τριπλό ολοκλήρωμα~(\ref{eq:coeffs}) παραγοντοποιείται:
+\begin{equation}
+    B_{nmp}=8\,I_n\cdot I_m\cdot I_p,\qquad
+    I_n=\int_0^1 f(x)\sin(n\pi x)\,dx
+\end{equation}
+Με αλλαγή μεταβλητής $\xi=x-\tfrac{1}{2}$ και επέκταση ορίων στο $(-\infty,+\infty)$
+(δικαιολογημένη λόγω της στενής Gaussian, $\sigma^{-2}=50$):
+\begin{align}
+    I_n &= 100^{1/3}\int_{-1/2}^{1/2}e^{-50\xi^2}
+            \sin\!\bigl(n\pi(\xi+\tfrac{1}{2})\bigr)\,d\xi \notag\\
+        &= 100^{1/3}\sin\!\left(\frac{n\pi}{2}\right)
+            \int_{-\infty}^{+\infty}e^{-50\xi^2}\cos(n\pi\xi)\,d\xi \notag\\
+        &\approx 100^{1/3}\sqrt{\frac{\pi}{50}}\,
+            e^{-\frac{n^2\pi^2}{200}}\sin\!\left(\frac{n\pi}{2}\right)
+    \label{eq:In}
+\end{align}
+όπου χρησιμοποιήθηκε ο γνωστός τύπος
+$\displaystyle\int_{-\infty}^{+\infty}e^{-a\xi^2}\cos(b\xi)\,d\xi
+=\sqrt{\tfrac{\pi}{a}}\,e^{-b^2/(4a)}$.
+ 
+Από την~(\ref{eq:In}): $\sin(n\pi/2)=0$ για άρτιο $n$.
+Άρα μόνο οι περιττοί $n=1,3,5,\ldots$ συνεισφέρουν, λόγω
+συμμετρίας της $u_0$ ως προς $x=0.5$ (και ομοίως για $m,p$).
+ 
+\section{{\color{maroon}Ιδιότητες της Λύσης}}
+  
+Για $t\gg 0$ κυριαρχούν οι όροι για $n=m=p=1$ \cite{carslaw1959}:
+\begin{equation}
+    u(x,y,z,t)\approx B_{111}\sin(\pi x)\sin(\pi y)\sin(\pi z)\,
+    e^{-3\alpha\pi^2 t}
+\end{equation}
+ 
+
+\bibliographystyle{unsrt}
+\bibliography{bib.bib}
+\end{document} 
